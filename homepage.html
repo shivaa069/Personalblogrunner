@@ -1,0 +1,297 @@
+<style>
+    .home-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Header */
+    .home-header {
+        text-align: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 16px;
+        margin-bottom: 30px;
+    }
+
+    .home-logo {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #e91e63, #9c27b0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 10px;
+    }
+
+    .home-tagline {
+        color: #888;
+        font-size: 1rem;
+    }
+
+    /* Ad Slots */
+    .ad-slot {
+        background: #1a1a1a;
+        border: 1px dashed #333;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #555;
+        font-size: 0.85rem;
+        margin: 20px 0;
+    }
+
+    .ad-728x90 {
+        height: 90px;
+        max-width: 728px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ad-300x250 {
+        width: 300px;
+        height: 250px;
+    }
+
+    .ad-native {
+        height: 120px;
+        width: 100%;
+    }
+
+    /* Main Layout */
+    .home-main {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 30px;
+    }
+
+    @media (max-width: 900px) {
+        .home-main {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Section Titles */
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e91e63;
+        display: inline-block;
+    }
+
+    /* Article Cards */
+    .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .article-card {
+        background: #1a1a1a;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .article-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(233, 30, 99, 0.2);
+    }
+
+    .article-thumb {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+    }
+
+    .article-info {
+        padding: 16px;
+    }
+
+    .article-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        line-height: 1.4;
+    }
+
+    .article-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: #888;
+    }
+
+    .article-views {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .sidebar-section {
+        background: #1a1a1a;
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .sidebar-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #e91e63;
+    }
+
+    .trending-list {
+        list-style: none;
+    }
+
+    .trending-item {
+        display: flex;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid #2a2a2a;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .trending-item:last-child {
+        border-bottom: none;
+    }
+
+    .trending-item:hover {
+        background: #252525;
+        margin: 0 -10px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .trending-rank {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #e91e63;
+        min-width: 25px;
+    }
+
+    .trending-info {
+        flex: 1;
+    }
+
+    .trending-title {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 4px;
+    }
+
+    .trending-views {
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+    /* Footer */
+    .home-footer {
+        margin-top: 50px;
+        padding: 30px 20px;
+        background: #1a1a1a;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .footer-link {
+        color: #888;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+        color: #e91e63;
+    }
+
+    .footer-copy {
+        font-size: 0.85rem;
+        color: #555;
+    }
+</style>
+
+<div class="home-container">
+    <!-- Header -->
+    <div class="home-header">
+        <div class="home-logo">DRAMIQO</div>
+        <p class="home-tagline">A curated collection of the finest dramas just for you, pookies.</p>
+    </div>
+
+    <!-- Top Ad -->
+    <div class="ad-slot ad-728x90">Ad Space 728×90</div>
+
+    <!-- Main Content -->
+    <div class="home-main">
+        <!-- Left Column -->
+        <div class="content-column">
+            <h2 class="section-title">Latest Articles</h2>
+            <div class="articles-grid" id="latest-articles">
+                <!-- Rendered by homepage.js -->
+            </div>
+
+            <!-- Native Ad -->
+            <div class="ad-slot ad-native">Native Ad Space</div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Trending -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">🔥 Trending This Week</h3>
+                <ul class="trending-list" id="trending-articles">
+                    <!-- Rendered by homepage.js -->
+                </ul>
+                <p id="no-trending" style="color:#666;font-size:0.9rem;display:none;">No trending articles yet</p>
+            </div>
+
+            <!-- Sidebar Ad -->
+            <div class="ad-slot ad-300x250">Ad Space 300×250</div>
+
+            <!-- About -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">About Dramiqo</h3>
+                <p style="font-size:0.9rem;color:#aaa;line-height:1.6;">
+                    Dramiqo is your go-to source for the latest drama news, reviews, and recommendations. 
+                    We cover K-Drama, J-Drama, C-Drama, and more!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="home-footer">
+        <div class="footer-links">
+            <a href="#" class="footer-link">About Us</a>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Contact</a>
+        </div>
+        <p class="footer-copy">© 2024 Dramiqo. All rights reserved.</p>
+    </div>
+</div>

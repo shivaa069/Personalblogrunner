@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dramiqo - Drama Articles</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #e0e0e0; min-height: 100vh; }
+        #app { min-height: 100vh; }
+        .loader { display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .loader-spinner { width: 40px; height: 40px; border: 3px solid #333; border-top-color: #e91e63; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="loader"><div class="loader-spinner"></div></div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        // DRAMIQO MULTI-SITE LAUNCHER - SYSTEM (BRAIN)
+        // ═══════════════════════════════════════════════════════════════
+
+        // ─────────────────────────────────────────────────────────────────
+        // ARTICLE REGISTRY (Add new articles here)
+        // ─────────────────────────────────────────────────────────────────
+        const ARTICLES = [
+            {
+                param: 'drama1',
+                htmlUrl: 'drama1.html',
+                jsUrl: 'drama1.js',
+                title: 'The Rise of K-Drama in 2024',
+                thumbnail: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=225&fit=crop',
+                publishDate: '2025-01-10'
+            },
+            {
+                param: 'drama2',
+                htmlUrl: 'drama2.html',
+                jsUrl: 'drama2.js',
+                title: 'Top 10 Romance Dramas You Must Watch',
+                thumbnail: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=225&fit=crop',
+                publishDate: '2025-01-10'
+            },
+          ]
+        const VIEWS_KEY = 'dramiqo_views';
+        const VISIT_HISTORY_KEY = 'dramiqo_visit_history';
+
+        function getViews() {
+            try {
+                return JSON.parse(localStorage.getItem(VIEWS_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveViews(views) {
+            try {
+                localStorage.setItem(VIEWS_KEY, JSON.stringify(views));
+            } catch (e) {}
+        }
+
+        function getVisitHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(VISIT_HISTORY_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveVisitHistory(history) {
+            try {
+                localStorage.setItem(VISIT_HISTORY_KEY, JSON.stringify(history));
+            } catch (e) {}
+        }
+
+        function incrementViews(param) {
+            var views = getViews();
+            var history = getVisitHistory();
+            var now = Date.now();
+            var sevenDaysAgo = now - (7 * 24 * 60 * 60 * 1000);
+
+            // Initialize if not exists
+            if (!views[param]) {
+                views[param] = { total: 0, recent: [] };
+            }
+            if (!history[param]) {
+                history[param] = [];
+            }
+
+            // Clean old entries (older than 7 days)
+            views[param].recent = views[param].recent.filter(function(ts) {
+                return ts > sevenDaysAgo;
+            });
+
+            // Add 3 views per real visit (UI display logic)
+            views[param].total += 3;
+            views[param].recent.push(now, now, now);
+
+            // Track visit timestamp
+            history[param].push(now);
+
+            saveViews(views);
+            saveVisitHistory(history);
+        }
+
+        function getDisplayViews(param) {
+            var views = getViews();
+            return views[param] ? views[param].total : 0;
+        }
+
+        function getRecentViews(param) {
+            var views = getViews();
+            var now = Date.now();
+            var sevenDaysAgo = now - (7 * 24 * 60 * 60 * 1000);
+
+            if (!views[param] || !views[param].recent) return 0;
+
+            return views[param].recent.filter(function(ts) {
+                return ts > sevenDaysAgo;
+            }).length;
+        }
+
+        function getTrendingArticles() {
+            var articlesWithViews = ARTICLES.map(function(article) {
+                return {
+                    article: article,
+                    recentViews: getRecentViews(article.param)
+                };
+            });
+
+            articlesWithViews.sort(function(a, b) {
+                return b.recentViews - a.recentViews;
+            });
+
+            return articlesWithViews.filter(function(item) {
+                return item.recentViews > 0;
+            }).map(function(item) {
+                return item.article;
+            });
+        }
+
+        function getLatestArticles() {
+            var sorted = ARTICLES.slice();
+            sorted.sort(function(a, b) {
+                return new Date(b.publishDate) - new Date(a.publishDate);
+            });
+            return sorted;
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // EXPOSE SYSTEM DATA TO LOADED SCRIPTS
+        // ─────────────────────────────────────────────────────────────────
+        window.DRAMIQO = {
+            articles: ARTICLES,
+            getDisplayViews: getDisplayViews,
+            getRecentViews: getRecentViews,
+            getTrendingArticles: getTrendingArticles,
+            getLatestArticles: getLatestArticles
+        };
+
+        // ─────────────────────────────────────────────────────────────────
+        // ROUTING LOGIC
+        // ─────────────────────────────────────────────────────────────────
+        function getUrlParameter() {
+            var search = window.location.search;
+            if (!search || search === '?') return null;
+            // Get first parameter key (e.g., ?drama1 returns 'drama1')
+            return search.substring(1).split('&')[0].split('=')[0];
+        }
+
+        function findArticle(param) {
+            for (var i = 0; i < ARTICLES.length; i++) {
+                if (ARTICLES[i].param === param) {
+                    return ARTICLES[i];
+                }
+            }
+            return null;
+        }
+
+        function loadScript(url, callback) {
+            var script = document.createElement('script');
+            script.src = url;
+            script.onload = callback || function() {};
+            script.onerror = function() {
+                console.warn('Script failed to load:', url);
+            };
+            document.body.appendChild(script);
+        }
+
+        function loadPage(htmlUrl, jsUrl, onLoad) {
+            var app = document.getElementById('app');
+            
+            fetch(htmlUrl)
+                .then(function(response) {
+                    if (!response.ok) throw new Error('Page not found');
+                    return response.text();
+                })
+                .then(function(html) {
+                    app.innerHTML = html;
+                    if (jsUrl) {
+                        loadScript(jsUrl, onLoad);
+                    } else if (onLoad) {
+                        onLoad();
+                    }
+                })
+                .catch(function(error) {
+                    console.error('Load error:', error);
+                    load404();
+                });
+        }
+
+        function load404() {
+            fetch('404.html')
+                .then(function(response) {
+                    return response.text();
+                })
+                .then(function(html) {
+                    document.getElementById('app').innerHTML = html;
+                })
+                .catch(function() {
+                    document.getElementById('app').innerHTML = '<div style="text-align:center;padding:100px;"><h1>404</h1><p>Page not found</p></div>';
+                });
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // MAIN ROUTER
+        // ─────────────────────────────────────────────────────────────────
+        function route() {
+            var param = getUrlParameter();
+
+            // CASE 1: No parameter → Home
+            if (!param) {
+                loadPage('homepage.html', 'homepage.js');
+                return;
+            }
+
+            // CASE 2: Valid article parameter
+            var article = findArticle(param);
+            if (article) {
+                incrementViews(param);
+                loadPage(article.htmlUrl, article.jsUrl);
+                return;
+            }
+
+            // CASE 3: Invalid parameter → 404
+            load404();
+        }
+
+        // Start routing
+        route();
+    </script>
+</body>
+</html>
