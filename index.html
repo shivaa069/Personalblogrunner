@@ -1,19 +1,24 @@
-<h1>Shiva </h1>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Dramiqo | Your Gateway to Korean Drama</title>
   <meta name="description" content="Discover the best Korean dramas with ratings, reviews, and streaming links. Your ultimate K-Drama destination.">
   <meta name="keywords" content="K-Drama, Korean Drama, Asian Drama, Drama Reviews, Watch K-Drama, Dramiqo">
   <meta name="author" content="Dramiqo">
 
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://images.unsplash.com">
+
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dramiqo.blogspot.com/">
+  <meta property="og:url" content="https://dramiqo.pages.dev/">
   <meta property="og:title" content="Dramiqo | Your Gateway to Korean Drama">
   <meta property="og:description" content="Discover the best Korean dramas with ratings, reviews, and streaming links.">
+  <meta property="og:image" content="https://dramiqo.pages.dev/og-image.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -26,15 +31,21 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Dramiqo",
-    "url": "https://dramiqo.blogspot.com/",
-    "description": "Your ultimate destination for Korean drama reviews and streaming links"
+    "url": "https://dramiqo.pages.dev/",
+    "description": "Your ultimate destination for Korean drama reviews and streaming links",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://dramiqo.pages.dev/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
   }
   </script>
 
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       CRITICAL CSS - Inlined for First Contentful Paint
+       ═══════════════════════════════════════════════════════════════════════ -->
   <style>
-    /* ═══════════════════════════════════════════════════════════════════════
-       CSS VARIABLES - Premium Design System
-       ═══════════════════════════════════════════════════════════════════════ */
+    /* CSS Variables - Premium Design System */
     :root {
       --primary-pink: #F6CDEB;
       --primary-pink-dark: #E8A8D8;
@@ -60,11 +71,16 @@
       --transition-medium: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
       --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      
+      /* Ad container sizes - FIXED for zero CLS */
+      --ad-banner-height: 90px;
+      --ad-banner-height-mobile: 60px;
+      --ad-square-width: 300px;
+      --ad-square-height: 250px;
+      --ad-sticky-height: 90px;
     }
 
-    /* ═══════════════════════════════════════════════════════════════════════
-       BASE RESET & TYPOGRAPHY
-       ═══════════════════════════════════════════════════════════════════════ */
+    /* Base Reset */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -77,13 +93,17 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--cream);
       color: var(--text-primary);
       line-height: 1.6;
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
     /* Animated background gradient */
@@ -99,7 +119,7 @@
       z-index: -1;
     }
 
-    /* Floating orbs background */
+    /* Floating orb background */
     body::after {
       content: '';
       position: fixed;
@@ -112,6 +132,7 @@
       animation: floatOrb 20s ease-in-out infinite;
       pointer-events: none;
       z-index: -1;
+      will-change: transform;
     }
 
     @keyframes floatOrb {
@@ -139,18 +160,202 @@
       display: block;
     }
 
-    /* ═══════════════════════════════════════════════════════════════════════
-       LAYOUT
-       ═══════════════════════════════════════════════════════════════════════ */
+    /* Layout */
     .container {
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 16px;
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
-       HEADER - Premium Glassmorphism
+       AD CONTAINERS - FIXED DIMENSIONS FOR ZERO CLS
+       ═══════════════════════════════════════════════════════════════════════ */
+    
+    /* Base ad container - protected from DOM hijacking */
+    .ad-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 24px auto;
+      overflow: hidden;
+      contain: layout style paint;
+      isolation: isolate;
+    }
+
+    /* Ad skeleton placeholder */
+    .ad-container::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        var(--cream-dark) 0%,
+        var(--cream) 50%,
+        var(--cream-dark) 100%
+      );
+      background-size: 200% 100%;
+      animation: adSkeleton 1.5s ease-in-out infinite;
+      z-index: 0;
+      border-radius: inherit;
+    }
+
+    @keyframes adSkeleton {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Ad label */
+    .ad-container::after {
+      content: 'Advertisement';
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      opacity: 0.6;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Ad loaded state */
+    .ad-container.ad-loaded::before {
+      animation: none;
+      background: transparent;
+    }
+
+    .ad-container.ad-loaded::after {
+      opacity: 0.4;
+    }
+
+    /* Ad failed state */
+    .ad-container.ad-failed::before {
+      animation: none;
+      background: var(--cream-dark);
+    }
+
+    .ad-container.ad-failed::after {
+      content: 'Ad space';
+      opacity: 0.3;
+    }
+
+    /* Banner ad - 728x90 (desktop) / 320x50 (mobile) */
+    .ad-banner {
+      width: 100%;
+      max-width: 728px;
+      height: var(--ad-banner-height);
+      min-height: var(--ad-banner-height);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(154, 148, 168, 0.15);
+      border-radius: var(--radius);
+    }
+
+    /* Square ad - 300x250 */
+    .ad-square {
+      width: var(--ad-square-width);
+      height: var(--ad-square-height);
+      min-height: var(--ad-square-height);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(154, 148, 168, 0.15);
+      border-radius: var(--radius);
+    }
+
+    /* Sticky bottom ad */
+    .ad-sticky {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: var(--ad-sticky-height);
+      min-height: var(--ad-sticky-height);
+      background: rgba(255, 247, 243, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--glass-border);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(100%);
+      transition: transform 0.3s ease-out;
+    }
+
+    .ad-sticky.visible {
+      transform: translateY(0);
+    }
+
+    .ad-sticky .ad-close {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      background: var(--cream-dark);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .ad-sticky .ad-close:hover {
+      background: var(--primary-pink);
+    }
+
+    /* Grid ad slot */
+    .ad-slot-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    /* Responsive ads */
+    @media (max-width: 768px) {
+      .ad-banner {
+        height: var(--ad-banner-height-mobile);
+        min-height: var(--ad-banner-height-mobile);
+        max-width: 320px;
+      }
+      
+      .ad-square {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .ad-hide-mobile {
+        display: none !important;
+      }
+      
+      .ad-sticky {
+        height: 60px;
+        min-height: 60px;
+      }
+    }
+
+    /* Content breathing room for sticky ad */
+    body.has-sticky-ad {
+      padding-bottom: calc(var(--ad-sticky-height) + 20px);
+    }
+
+    @media (max-width: 768px) {
+      body.has-sticky-ad {
+        padding-bottom: 80px;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       HEADER
        ═══════════════════════════════════════════════════════════════════════ */
     .header {
       position: sticky;
@@ -299,35 +504,7 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
-       AD CONTAINERS
-       ═══════════════════════════════════════════════════════════════════════ */
-    .ad-container {
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      border: 1px dashed rgba(154, 148, 168, 0.3);
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin: 24px auto;
-      overflow: hidden;
-    }
-
-    .ad-banner { width: 100%; max-width: 728px; height: 90px; }
-    .ad-square { width: 300px; height: 250px; }
-
-    @media (max-width: 768px) {
-      .ad-banner { height: 60px; }
-      .ad-square { width: 100%; max-width: 300px; }
-      .ad-hide-mobile { display: none; }
-    }
-
-    /* ═══════════════════════════════════════════════════════════════════════
-       HERO SECTION - Cinematic
+       HERO SECTION
        ═══════════════════════════════════════════════════════════════════════ */
     .hero {
       padding: 80px 0 60px;
@@ -346,6 +523,7 @@
       transform: translate(-50%, -50%);
       pointer-events: none;
       animation: breathe 8s ease-in-out infinite;
+      will-change: transform, opacity;
     }
 
     @keyframes breathe {
@@ -391,7 +569,6 @@
       animation: heroReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.4s;
     }
 
-    /* Decorative elements */
     .hero-decor {
       position: absolute;
       width: 100%;
@@ -407,6 +584,7 @@
       font-size: 2rem;
       opacity: 0.15;
       animation: float 6s ease-in-out infinite;
+      will-change: transform;
     }
 
     .hero-decor span:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
@@ -420,7 +598,7 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
-       SEARCH BOX - Premium
+       SEARCH BOX
        ═══════════════════════════════════════════════════════════════════════ */
     .search-section {
       padding: 30px 0 40px;
@@ -472,6 +650,7 @@
       color: var(--text-muted);
       font-size: 1.3rem;
       transition: all var(--transition-fast);
+      pointer-events: none;
     }
 
     .search-input:focus ~ .search-icon {
@@ -534,7 +713,7 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
-       POST CARD - Stunning Animations
+       POST CARD
        ═══════════════════════════════════════════════════════════════════════ */
     .post-card {
       background: var(--glass-bg);
@@ -547,6 +726,7 @@
       transform: translateY(60px) scale(0.9);
       animation: cardReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       position: relative;
+      cursor: pointer;
     }
 
     .post-card::before {
@@ -561,6 +741,7 @@
       mask-composite: exclude;
       opacity: 0;
       transition: opacity var(--transition-medium);
+      pointer-events: none;
     }
 
     .post-card:hover::before {
@@ -590,6 +771,7 @@
       position: relative;
       aspect-ratio: 16/9;
       overflow: hidden;
+      background: var(--cream-dark);
     }
 
     .post-thumbnail img {
@@ -603,7 +785,6 @@
       transform: scale(1.1);
     }
 
-    /* Overlay gradient on hover */
     .post-thumbnail::after {
       content: '';
       position: absolute;
@@ -611,6 +792,7 @@
       background: linear-gradient(180deg, transparent 0%, rgba(45,42,62,0.3) 100%);
       opacity: 0;
       transition: opacity var(--transition-medium);
+      pointer-events: none;
     }
 
     .post-card:hover .post-thumbnail::after {
@@ -669,7 +851,7 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
-       BUTTONS - Premium
+       BUTTONS
        ═══════════════════════════════════════════════════════════════════════ */
     .btn {
       display: inline-flex;
@@ -936,12 +1118,12 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
-       FLOATING ACTION BUTTON
+       FLOATING ACTION BUTTONS
        ═══════════════════════════════════════════════════════════════════════ */
     .fab {
       position: fixed;
-      bottom: 28px;
-      right: 28px;
+      bottom: 30px;
+      right: 24px;
       width: 60px;
       height: 60px;
       border-radius: 50%;
@@ -954,10 +1136,9 @@
       align-items: center;
       justify-content: center;
       transition: all var(--transition-bounce);
-      z-index: 50;
-      animation: fabPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 1.2s;
+      z-index: 95;
       opacity: 0;
-      transform: scale(0);
+      animation: fabPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 1.2s;
     }
 
     @keyframes fabPop {
@@ -969,31 +1150,63 @@
       box-shadow: var(--neon-glow);
     }
 
-    /* ═══════════════════════════════════════════════════════════════════════
-       AD SLOT IN GRID
-       ═══════════════════════════════════════════════════════════════════════ */
-    .ad-slot-grid {
+    .fab-insta {
+      position: fixed;
+      bottom: 110px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+      box-shadow: 0 6px 20px rgba(225,48,108,0.35);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      z-index: 95;
+    }
+
+    .fab-insta:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(225,48,108,0.5);
+    }
+
+    /* Adjust FABs when sticky ad is visible */
+    body.has-sticky-ad .fab {
+      bottom: 110px;
+    }
+
+    body.has-sticky-ad .fab-insta {
+      bottom: 190px;
+    }
+
+    @media (max-width: 480px) {
+      .fab {
+        bottom: 26px;
+        right: 16px;
+        width: 52px;
+        height: 52px;
+      }
+
+      .fab-insta {
+        bottom: 96px;
+        right: 16px;
+        width: 52px;
+        height: 52px;
+      }
+
+      body.has-sticky-ad .fab {
+        bottom: 90px;
+      }
+
+      body.has-sticky-ad .fab-insta {
+        bottom: 160px;
+      }
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
-       SCROLL REVEAL ANIMATION
-       ═══════════════════════════════════════════════════════════════════════ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ═══════════════════════════════════════════════════════════════════════
-       POLICY PAGE STYLES - Minimal, Clean, No Animations
+       POLICY PAGE STYLES
        ═══════════════════════════════════════════════════════════════════════ */
     .policy-page {
       display: none;
@@ -1080,7 +1293,7 @@
     body.policy-active .search-section,
     body.policy-active .posts-section,
     body.policy-active .comments-section,
-    body.policy-active .ad-container {
+    body.policy-active .ad-container:not(.ad-sticky) {
       display: none !important;
     }
 
@@ -1088,164 +1301,21 @@
       display: none;
     }
 
-    body.policy-active .policy-page {
+    body.policy-active .policy-page.active {
       display: block;
     }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       REDUCED MOTION
+       ═══════════════════════════════════════════════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
-  <style>
-
-
- .fab {
-  position: fixed !important;
-  bottom: 30px;
-  right: 24px;
-  z-index: 999;
-  opacity: 0;
-  animation: fadePop 0.5s ease-out forwards 0.4s;
-}
-
-/* Instagram stays same */
-.fab-insta {
-  position: fixed;
-  bottom: 110px;
-  right: 24px;
-  z-index: 999;
-}
-
-/* New clean animation that does NOT affect layout */
-@keyframes fadePop {
-  0% { opacity: 0; transform: scale(0.7); }
-  100% { opacity: 1; transform: scale(1); }
-}
-  </style>
-  <style>
-
-/* ============================================================
-   FINAL RESPONSIVE + FLOATING ICON FIX (OPTIMIZED)
-   ============================================================ */
-
-/* --- Strict responsiveness (no horizontal scroll) --- */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-.container {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-
-/* ============================================================
-   FLOATING ICONS — INSTAGRAM + SEARCH
-   ============================================================ */
-
-/* --- Instagram FAB (above search) --- */
-.fab-insta {
-  position: fixed;
-  bottom: 110px;   /* perfect spacing above search */
-  right: 24px;     /* aligned right margin */
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
-  box-shadow: 0 6px 20px rgba(225,48,108,0.35);
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  z-index: 999;
-}
-
-.fab-insta:hover {
-  transform: scale(1.1);
-  box-shadow: 0 10px 30px rgba(225,48,108,0.5);
-}
-
-
-/* --- Search FAB (existing) --- */
-.fab {
-  position: fixed !important;
-  bottom: 30px;     /* same spacing as your current design */
-  right: 24px;      /* aligned with Instagram FAB */
-  z-index: 999;
-  opacity: 0;
-  animation: fadePop 0.5s ease-out forwards 0.4s;
-}
-
-/* Clean floating animation (does not affect layout) */
-@keyframes fadePop {
-  0% { opacity: 0; transform: scale(0.7); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-
-/* ============================================================
-   MOBILE TWEAKS
-   ============================================================ */
-
-@media (max-width:480px) {
-
-  .fab {
-    bottom: 26px;
-    right: 16px;
-  }
-
-  .fab-insta {
-    bottom: 96px;
-    right: 16px;
-    width: 52px;
-    height: 52px;
-  }
-
-}
-
-</style>
-<!-- delete functionliy-->
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs,
-    query,
-    orderBy,
-    limit
-  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBUJLKrhR7gn4j8ET66QeGY3iaHBnvrOOs",
-    authDomain: "mblog-comments.firebaseapp.com",
-    projectId: "mblog-comments",
-    storageBucket: "mblog-comments.firebasestorage.app",
-    messagingSenderId: "252839486588",
-    appId: "1:252839486588:web:926991d46b9629b4c2d5f9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  // expose globally for Blogger
-  window.firebaseDB = db;
-  window.firebaseTools = {
-    collection,
-    addDoc,
-    getDocs,
-    query,
-    orderBy,
-    limit
-  };
-</script>
 </head>
 <body>
   <!-- ═══════════════════════════════════════════════════════════════════════
@@ -1278,16 +1348,21 @@ img {
     </div>
   </header>
 
-  <!-- Ad Space 1 -->
-  <div id="ad-space-1" class="ad-container ad-banner" aria-label="Advertisement">Ad 728×90</div>
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       AD SPACE 1 - ABOVE THE FOLD BANNER (Always visible, high CPM)
+       Fixed dimensions prevent CLS
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div id="ad-space-1" class="ad-container ad-banner" aria-hidden="true" data-ad-slot="header-banner">
+    <!-- TODO: Inject ad script here. Recommended: 728x90 desktop, 320x50 mobile -->
+    <!-- Example: <ins class="adsterra" data-ad-client="xxx" data-ad-slot="1"></ins> -->
+  </div>
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       POLICY PAGES - Privacy Policy, Terms, Disclaimer
+       POLICY PAGES
        ═══════════════════════════════════════════════════════════════════════ -->
   <div id="policy-privacy" class="policy-page" aria-label="Privacy Policy">
     <a href="/?policy=" class="back-home-link">← Back to Home</a>
     <h1>Privacy Policy</h1>
-
     <h2>1. Information We Collect</h2>
     <p>At Dramiqo, we collect certain information to provide you with the best experience on our website. This includes:</p>
     <ul>
@@ -1295,155 +1370,34 @@ img {
       <li><strong>Usage Data:</strong> IP address, browser type, and device information through standard server logs</li>
       <li><strong>Cookies:</strong> Small data files stored on your device to enhance user experience</li>
     </ul>
-
     <h2>2. How We Use Your Information</h2>
-    <p>We use the collected information to:</p>
-    <ul>
-      <li>Display and manage community comments</li>
-      <li>Improve our website functionality and user experience</li>
-      <li>Analyze website traffic and usage patterns</li>
-      <li>Respond to your inquiries and requests</li>
-    </ul>
-
-    <h2>3. Data Sharing</h2>
-    <p>We do not sell, trade, or rent your personal identification information to others. We may share your information in the following circumstances:</p>
-    <ul>
-      <li><strong>Service Providers:</strong> With trusted third-party service providers who assist us in operating our website (e.g., Firebase for comment storage)</li>
-      <li><strong>Legal Requirements:</strong> When required by law or to protect our rights, property, or safety</li>
-    </ul>
-
-    <h2>4. Cookies</h2>
-    <p>Our website uses cookies to:</p>
-    <ul>
-      <li>Remember your preferences and settings</li>
-      <li>Understand how you use our website</li>
-      <li>Provide personalized content and advertisements</li>
-    </ul>
-    <p>You can choose to disable cookies through your browser settings. However, this may affect your browsing experience.</p>
-
-    <h2>5. Third-Party Links</h2>
-    <p>Dramiqo may contain links to third-party websites, including streaming platforms and external resources. We are not responsible for the privacy practices or content of such external sites. We encourage you to review the privacy policies of these third-party websites.</p>
-
-    <h2>6. Data Security</h2>
-    <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security.</p>
-
-    <h2>7. Children's Privacy</h2>
-    <p>Our website is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us, and we will take steps to remove such information.</p>
-
-    <h2>8. Changes to This Privacy Policy</h2>
-    <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page with an updated "Last Updated" date.</p>
-
-    <h2>9. Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy or our data practices, please contact us through our social media channels on Instagram.</p>
-
+    <p>We use the collected information to display and manage community comments, improve website functionality, analyze traffic patterns, and respond to your inquiries.</p>
+    <h2>3. Third-Party Advertising</h2>
+    <p>We use third-party advertising companies to serve ads. These companies may use cookies and similar technologies to collect information about your visits to this and other websites to provide relevant advertisements.</p>
+    <h2>4. Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy, please contact us through our Instagram.</p>
     <p class="last-updated"><strong>Last Updated:</strong> January 2025</p>
   </div>
 
   <div id="policy-terms" class="policy-page" aria-label="Terms of Service">
     <a href="/?policy=" class="back-home-link">← Back to Home</a>
     <h1>Terms of Service</h1>
-
     <h2>1. Acceptance of Terms</h2>
-    <p>By accessing and using Dramiqo, you accept and agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using this website.</p>
-
-    <h2>2. Use License</h2>
-    <p>Permission is granted to temporarily access Dramiqo for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:</p>
-    <ul>
-      <li>Modify or copy the materials</li>
-      <li>Use the materials for any commercial purpose or for any public display</li>
-      <li>Remove any copyright or other proprietary notations from the materials</li>
-      <li>Transfer the materials to another person or "mirror" the materials on any other server</li>
-    </ul>
-
-    <h2>3. User Conduct</h2>
-    <p>As a user of Dramiqo, you agree not to:</p>
-    <ul>
-      <li>Post or transmit any content that is unlawful, harmful, threatening, abusive, or objectionable</li>
-      <li>Impersonate any person or entity or misrepresent your affiliation with any person or entity</li>
-      <li>Interfere with or disrupt the website or servers connected to the website</li>
-      <li>Upload viruses or any other harmful code</li>
-      <li>Violate any applicable laws or regulations</li>
-    </ul>
-
-    <h2>4. Content</h2>
-    <p>All content on Dramiqo, including text, graphics, logos, and images, is the property of Dramiqo or its content suppliers and is protected by international copyright laws. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
-
-    <h2>5. Comments and User Contributions</h2>
-    <p>Users may post comments on our website. By posting comments, you grant Dramiqo the right to use, reproduce, modify, and display such comments worldwide. You represent and warrant that you own or control all rights to the comments you post and that such comments do not violate any third-party rights.</p>
-
-    <h2>6. Streaming Links</h2>
-    <p>Dramiqo provides links to third-party streaming platforms. We do not host any video content ourselves and are not responsible for the availability, accuracy, or legality of such third-party streaming services. Access to streaming content is subject to the terms and conditions of the respective streaming providers.</p>
-
-    <h2>7. Disclaimer of Warranties</h2>
-    <p>The materials on Dramiqo are provided on an "as is" basis. We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
-
-    <h2>8. Limitation of Liability</h2>
-    <p>In no event shall Dramiqo or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Dramiqo.</p>
-
-    <h2>9. Termination</h2>
-    <p>We reserve the right to terminate or restrict your access to Dramiqo at our sole discretion, without notice, for any reason, including but not limited to violation of these Terms of Service.</p>
-
-    <h2>10. Governing Law</h2>
-    <p>These Terms of Service shall be governed by and construed in accordance with the laws of the jurisdiction in which Dramiqo operates, without regard to its conflict of law provisions.</p>
-
-    <h2>11. Changes to Terms</h2>
-    <p>We reserve the right to modify these Terms of Service at any time. Changes will be effective immediately upon posting. Your continued use of Dramiqo constitutes your acceptance of the revised Terms of Service.</p>
-
-    <h2>12. Contact Us</h2>
-    <p>If you have any questions about these Terms of Service, please contact us through our Instagram social media channel.</p>
-
+    <p>By accessing and using Dramiqo, you accept and agree to be bound by these Terms of Service.</p>
+    <h2>2. Streaming Links</h2>
+    <p>Dramiqo provides links to third-party streaming platforms. We do not host any video content ourselves.</p>
+    <h2>3. Advertising</h2>
+    <p>This website displays advertisements. By using this site, you acknowledge that ads are part of the user experience.</p>
     <p class="last-updated"><strong>Last Updated:</strong> January 2025</p>
   </div>
 
   <div id="policy-disclaimer" class="policy-page" aria-label="Disclaimer">
     <a href="/?policy=" class="back-home-link">← Back to Home</a>
     <h1>Disclaimer</h1>
-
     <h2>1. General Disclaimer</h2>
-    <p>The information provided by Dramiqo is for general informational and entertainment purposes only. All information on the Site is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.</p>
-
-    <h2>2. No Professional Advice</h2>
-    <p>Under no circumstance shall we have any liability to you for any loss or damage of any kind incurred as a result of the use of the Site. Your use of the Site and your reliance on any information on the Site is solely at your own risk.</p>
-
-    <h2>3. External Links Disclaimer</h2>
-    <p>Dramiqo may contain links to external websites that are not provided or maintained by or in any way affiliated with Dramiqo. Please note that we do not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites.</p>
-
-    <h2>4. Streaming Content Disclaimer</h2>
-    <p>Dramiqo does not host, upload, or store any video content. All streaming links provided on this website direct users to third-party platforms. We are not responsible for:</p>
-    <ul>
-      <li>The availability or quality of streaming content on third-party platforms</li>
-      <li>Any copyright infringement or legal issues related to third-party content</li>
-      <li>The accuracy of ratings, reviews, or information about dramas</li>
-      <li>Changes in availability of content on streaming platforms</li>
-    </ul>
-
-    <h2>5. Accuracy of Information</h2>
-    <p>While we strive to keep the information on this website accurate and up-to-date, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability with respect to the website or the information, products, services, or related graphics contained on the website for any purpose.</p>
-
-    <h2>6. Opinions and Reviews</h2>
-    <p>Drama ratings and reviews displayed on Dramiqo represent subjective opinions and should not be considered as professional recommendations. Your viewing experience may vary, and we encourage you to form your own opinions.</p>
-
-    <h2>7. Copyright and Intellectual Property</h2>
-    <p>Dramiqo respects intellectual property rights. If you believe that any content on our website infringes upon your copyright, please contact us immediately with detailed information, and we will take appropriate action.</p>
-
-    <h2>8. No Endorsement</h2>
-    <p>Reference to any specific product, service, or third-party website does not constitute or imply its endorsement, recommendation, or favoring by Dramiqo.</p>
-
-    <h2>9. Changes to Content</h2>
-    <p>We reserve the right to modify, add, or remove content from Dramiqo at any time without prior notice. We are under no obligation to update any information on this website.</p>
-
-    <h2>10. Limitation of Liability</h2>
-    <p>In no event shall Dramiqo, its owners, employees, or affiliates be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of your access to or use of this website.</p>
-
-    <h2>11. Indemnification</h2>
-    <p>You agree to indemnify and hold harmless Dramiqo, its owners, employees, and affiliates from any claims, damages, or expenses arising from your use of this website or violation of these terms.</p>
-
-    <h2>12. Updates to This Disclaimer</h2>
-    <p>We may update this Disclaimer from time to time. We encourage you to review this page periodically for any changes. Your continued use of Dramiqo following the posting of changes constitutes your acceptance of such changes.</p>
-
-    <h2>13. Contact Information</h2>
-    <p>If you have any questions about this Disclaimer, please contact us through our social media channels on Instagram.</p>
-
+    <p>The information provided by Dramiqo is for general informational and entertainment purposes only.</p>
+    <h2>2. External Links</h2>
+    <p>Dramiqo contains links to external websites that are not maintained by us. We are not responsible for their content.</p>
     <p class="last-updated"><strong>Last Updated:</strong> January 2025</p>
   </div>
 
@@ -1452,17 +1406,16 @@ img {
          HERO SECTION
          ═══════════════════════════════════════════════════════════════════════ -->
     <section class="hero container">
-      <div class="hero-decor">
+      <div class="hero-decor" aria-hidden="true">
         <span>🎭</span>
         <span>💕</span>
         <span>✨</span>
         <span>🌸</span>
       </div>
       <h1>Discover Your Next <span>K-Drama</span></h1>
-      </br>
       <p class="hero-subtitle">Curated collection of the best Korean dramas with ratings and instant streaming links</p>
     </section>
-</br>
+
     <!-- ═══════════════════════════════════════════════════════════════════════
          SEARCH
          ═══════════════════════════════════════════════════════════════════════ -->
@@ -1474,24 +1427,30 @@ img {
           id="search-input"
           placeholder="Search dramas by title..."
           aria-label="Search dramas"
+          autocomplete="off"
         >
-        <span class="search-icon">🔍</span>
+        <span class="search-icon" aria-hidden="true">🔍</span>
       </div>
     </section>
 
-    <!-- Ad Space 2 -->
-    <div id="ad-space-2" class="ad-container ad-banner ad-hide-mobile" aria-label="Advertisement">Ad 728×90</div>
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         AD SPACE 2 - Below Search (Desktop only, hide mobile for better UX)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div id="ad-space-2" class="ad-container ad-banner ad-hide-mobile" aria-hidden="true" data-ad-slot="below-search" data-ad-lazy="true">
+      <!-- TODO: Inject ad script here. Lazy loaded via IntersectionObserver -->
+    </div>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
          POSTS GRID
          ═══════════════════════════════════════════════════════════════════════ -->
-         </br>
     <section id="dramas" class="posts-section container" aria-label="Drama collection">
       <div class="section-header">
         <h2 class="section-title">Trending Dramas</h2>
         <span class="post-count" id="post-count">0 dramas</span>
       </div>
-      <div class="posts-grid" id="posts-grid"></div>
+      <div class="posts-grid" id="posts-grid">
+        <!-- Posts and in-grid ads rendered via JS -->
+      </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
@@ -1516,8 +1475,12 @@ img {
       </div>
     </section>
 
-    <!-- Ad Space 3 -->
-    <div id="ad-space-3" class="ad-container ad-banner" aria-label="Advertisement">Ad 728×90</div>
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         AD SPACE 3 - Above Footer (Lazy loaded)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div id="ad-space-3" class="ad-container ad-banner" aria-hidden="true" data-ad-slot="above-footer" data-ad-lazy="true">
+      <!-- TODO: Inject ad script here -->
+    </div>
   </main>
 
   <!-- ═══════════════════════════════════════════════════════════════════════
@@ -1535,135 +1498,229 @@ img {
         <a href="/?policy=disclaimer">Disclaimer</a>
         <a href="https://www.instagram.com/dramiqo?igsh=MW9qaWpnNTU3OTB2dg==" target="_blank" rel="noopener">Instagram</a>
       </nav>
-      <p class="copyright">© 2024 Dramiqo. All rights reserved.</p>
+      <p class="copyright">© 2025 Dramiqo. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- FAB -->
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       STICKY BOTTOM AD (Mobile-friendly, high viewability)
+       Shows after user scrolls past first content section
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div id="ad-sticky" class="ad-sticky" aria-hidden="true" data-ad-slot="sticky-footer">
+    <button class="ad-close" aria-label="Close advertisement" title="Close">✕</button>
+    <!-- TODO: Inject sticky ad script here. 728x90 desktop, 320x50 mobile -->
+  </div>
+
+  <!-- FABs -->
   <button class="fab" id="fab-search" aria-label="Quick search" title="Search">🔍</button>
 
+  <a href="https://www.instagram.com/dramiqo?igsh=MW9qaWpnNTU3OTB2dg=="
+     class="fab-insta"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Instagram">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">
+      <path d="M12 2.2c3.2 0 3.6.01 4.8.07 3.2.15 4.8 1.7 4.9 4.9.06 1.26.07 1.64.07 4.83s-.01 3.57-.07 4.83c-.15 3.2-1.7 4.8-4.9 4.9-1.25.06-1.64.07-4.8.07s-3.55-.01-4.8-.07c-3.2-.15-4.8-1.7-4.9-4.9-.06-1.26-.07-1.64-.07-4.83s.01-3.57.07-4.83c.15-3.2 1.7-4.8 4.9-4.9 1.26-.06 1.64-.07 4.8-.07zm0 3.6a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.2a4 4 0 110-8 4 4 0 010 8zm6.4-11.9a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/>
+    </svg>
+  </a>
+
   <!-- ═══════════════════════════════════════════════════════════════════════
-       POLICY ROUTING JAVASCRIPT
+       JAVASCRIPT - Deferred for Performance
        ═══════════════════════════════════════════════════════════════════════ -->
   <script>
-    (function() {
-      'use strict';
+    /* ═══════════════════════════════════════════════════════════════════════
+       PERFORMANCE & AD SAFETY UTILITIES
+       ═══════════════════════════════════════════════════════════════════════ */
+    'use strict';
 
-      // Policy metadata for SEO
-      const policyMetadata = {
-        privacy: {
-          title: 'Privacy Policy | Dramiqo',
-          description: 'Learn how Dramiqo collects, uses, and protects your personal information. Read our comprehensive privacy policy.'
-        },
-        terms: {
-          title: 'Terms of Service | Dramiqo',
-          description: 'Read Dramiqo\'s Terms of Service to understand your rights and responsibilities when using our platform.'
-        },
-        disclaimer: {
-          title: 'Disclaimer | Dramiqo',
-          description: 'Important disclaimer regarding Dramiqo\'s content, external links, and streaming information.'
+    // Throttle function for performance
+    function throttle(fn, wait) {
+      let lastTime = 0;
+      return function(...args) {
+        const now = Date.now();
+        if (now - lastTime >= wait) {
+          lastTime = now;
+          fn.apply(this, args);
         }
       };
+    }
 
-      // Get URL parameters
-      function getUrlParam(param) {
-        const urlParams = new URLSearchParams(window.location.search);
-        return urlParams.get(param);
-      }
+    // Debounce function
+    function debounce(fn, wait) {
+      let timeout;
+      return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => fn.apply(this, args), wait);
+      };
+    }
 
-      // Update page title and meta description
-      function updatePageMetadata(policyType) {
-        const metadata = policyMetadata[policyType];
-        if (metadata) {
-          document.title = metadata.title;
+    // Safe HTML escaping
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
 
-          // Update or create meta description
-          let metaDesc = document.querySelector('meta[name="description"]');
-          if (!metaDesc) {
-            metaDesc = document.createElement('meta');
-            metaDesc.name = 'description';
-            document.head.appendChild(metaDesc);
-          }
-          metaDesc.content = metadata.description;
+    /* ═══════════════════════════════════════════════════════════════════════
+       AD MANAGEMENT SYSTEM
+       - Lazy loading with IntersectionObserver
+       - Viewability tracking
+       - Refresh logic
+       - Failure handling
+       ═══════════════════════════════════════════════════════════════════════ */
+    const AdManager = {
+      loadedAds: new Set(),
+      adRefreshIntervals: {},
+      observer: null,
+
+      init() {
+        // Create IntersectionObserver for lazy loading
+        if ('IntersectionObserver' in window) {
+          this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const adContainer = entry.target;
+                this.loadAd(adContainer);
+                this.observer.unobserve(adContainer);
+              }
+            });
+          }, {
+            rootMargin: '200px 0px', // Load 200px before visible
+            threshold: 0
+          });
+
+          // Observe lazy ads
+          document.querySelectorAll('[data-ad-lazy="true"]').forEach(ad => {
+            this.observer.observe(ad);
+          });
         } else {
-          // Reset to default
-          document.title = 'Dramiqo | Your Gateway to Korean Drama';
-          const metaDesc = document.querySelector('meta[name="description"]');
-          if (metaDesc) {
-            metaDesc.content = 'Discover the best Korean dramas with ratings, reviews, and streaming links. Your ultimate K-Drama destination.';
+          // Fallback: load all ads immediately
+          document.querySelectorAll('.ad-container').forEach(ad => this.loadAd(ad));
+        }
+
+        // Load above-the-fold ads immediately
+        document.querySelectorAll('.ad-container:not([data-ad-lazy])').forEach(ad => {
+          this.loadAd(ad);
+        });
+
+        // Setup sticky ad
+        this.setupStickyAd();
+      },
+
+      loadAd(container) {
+        const slotId = container.id || container.dataset.adSlot;
+        if (this.loadedAds.has(slotId)) return;
+
+        this.loadedAds.add(slotId);
+
+        // Mark as loading
+        container.classList.add('ad-loading');
+
+        /* TODO: Replace this with actual ad network code
+           Example for Adsterra:
+           
+           const script = document.createElement('script');
+           script.src = '//pl12345.adsterra.com/xxx.js';
+           script.async = true;
+           script.onerror = () => this.handleAdError(container);
+           script.onload = () => this.handleAdLoaded(container);
+           container.appendChild(script);
+        */
+
+        // Simulate ad load (remove in production)
+        setTimeout(() => {
+          container.classList.remove('ad-loading');
+          container.classList.add('ad-loaded');
+        }, 500);
+      },
+
+      handleAdLoaded(container) {
+        container.classList.remove('ad-loading');
+        container.classList.add('ad-loaded');
+
+        // Setup refresh if enabled
+        const refreshInterval = container.dataset.adRefresh;
+        if (refreshInterval) {
+          this.setupAdRefresh(container, parseInt(refreshInterval));
+        }
+      },
+
+      handleAdError(container) {
+        container.classList.remove('ad-loading');
+        container.classList.add('ad-failed');
+        console.warn('Ad failed to load:', container.id);
+      },
+
+      setupAdRefresh(container, intervalMs) {
+        const slotId = container.id;
+        
+        // Clear existing interval
+        if (this.adRefreshIntervals[slotId]) {
+          clearInterval(this.adRefreshIntervals[slotId]);
+        }
+
+        // Only refresh if visible
+        this.adRefreshIntervals[slotId] = setInterval(() => {
+          const rect = container.getBoundingClientRect();
+          const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+          
+          if (isVisible && !document.hidden) {
+            this.refreshAd(container);
           }
+        }, intervalMs);
+      },
+
+      refreshAd(container) {
+        // Clear and reload ad
+        container.innerHTML = '';
+        container.classList.remove('ad-loaded', 'ad-failed');
+        this.loadedAds.delete(container.id);
+        this.loadAd(container);
+      },
+
+      setupStickyAd() {
+        const stickyAd = document.getElementById('ad-sticky');
+        const closeBtn = stickyAd?.querySelector('.ad-close');
+        
+        if (!stickyAd) return;
+
+        // Show sticky ad after scrolling past hero
+        const showAfterScroll = 400;
+        let stickyShown = false;
+        let stickyClosed = false;
+
+        const checkScroll = throttle(() => {
+          if (stickyClosed) return;
+          
+          if (window.scrollY > showAfterScroll && !stickyShown) {
+            stickyShown = true;
+            stickyAd.classList.add('visible');
+            document.body.classList.add('has-sticky-ad');
+            this.loadAd(stickyAd);
+          }
+        }, 100);
+
+        window.addEventListener('scroll', checkScroll, { passive: true });
+
+        // Close button
+        closeBtn?.addEventListener('click', () => {
+          stickyClosed = true;
+          stickyAd.classList.remove('visible');
+          document.body.classList.remove('has-sticky-ad');
+          // Don't show again for this session
+          sessionStorage.setItem('stickyAdClosed', '1');
+        });
+
+        // Don't show if previously closed
+        if (sessionStorage.getItem('stickyAdClosed')) {
+          stickyClosed = true;
         }
       }
+    };
 
-      // Show or hide policy pages
-      function showPolicy(policyType) {
-        const body = document.body;
-        const policyPages = document.querySelectorAll('.policy-page');
-
-        // Hide all policy pages
-        policyPages.forEach(page => page.classList.remove('active'));
-
-        // Remove policy-active class from body
-        body.classList.remove('policy-active');
-
-        if (policyType && policyMetadata[policyType]) {
-          // Show specific policy page
-          const policyPage = document.getElementById('policy-' + policyType);
-          if (policyPage) {
-            policyPage.classList.add('active');
-            body.classList.add('policy-active');
-            updatePageMetadata(policyType);
-            window.scrollTo(0, 0);
-          }
-        } else {
-          // Show main content
-          updatePageMetadata(null);
-        }
-      }
-
-      // Handle URL changes (including back button)
-      function handleUrlChange() {
-        const policyParam = getUrlParam('policy');
-        showPolicy(policyParam);
-      }
-
-      // Initialize on page load
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', handleUrlChange);
-      } else {
-        handleUrlChange();
-      }
-
-      // Listen for URL changes (for browser back/forward buttons)
-      window.addEventListener('popstate', handleUrlChange);
-
-      // Listen for hashchange events (for in-page navigation)
-      window.addEventListener('hashchange', handleUrlChange);
-
-      // Make the function available globally for testing
-      window.loadPolicy = showPolicy;
-    })();
-  </script>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       JAVASCRIPT
-       ═══════════════════════════════════════════════════════════════════════ -->
-  <script>
-    // ═══════════════════════════════════════════════════════════════════════
-    // POSTS DATA - ADD YOUR DRAMAS HERE!
-    // ═══════════════════════════════════════════════════════════════════════
-    // Use the addPost function: addPost(title, rating, thumbnail, watchLink)
-    //
-    // Parameters:
-    //   title     - Drama name (string)
-    //   rating    - Score out of 10 (string, e.g., "8.7")
-    //   thumbnail - Image URL (480×270 recommended, WebP preferred)
-    //   watchLink - Streaming/watch page URL
-    //
-    // Example:
-    //   addPost("My Love Story", "9.2", "https://example.com/image.webp", "https://watch.example.com/my-love-story");
-    // ═══════════════════════════════════════════════════════════════════════
-
+    /* ═══════════════════════════════════════════════════════════════════════
+       POSTS DATA & RENDERING
+       ═══════════════════════════════════════════════════════════════════════ */
     const postsData = [];
 
     function addPost(title, rating, thumbnail, watchLink) {
@@ -1671,7 +1728,7 @@ img {
     }
 
     // ═══════════════════════════════════════════════════════════════════════
-    // ADD YOUR DRAMAS BELOW (copy and modify the addPost lines)
+    // ADD YOUR DRAMAS HERE
     // ═══════════════════════════════════════════════════════════════════════
 
     addPost(
@@ -1717,27 +1774,24 @@ img {
     );
 
     // ═══════════════════════════════════════════════════════════════════════
-    // END OF POSTS - DO NOT EDIT BELOW THIS LINE
+    // END OF POSTS DATA
     // ═══════════════════════════════════════════════════════════════════════
-
 
     const postsGrid = document.getElementById('posts-grid');
     const postCountEl = document.getElementById('post-count');
 
-    // Ad slots between posts
-    const adSlots = [
-      { afterIndex: 1, id: 'ad-300-1' },
-      { afterIndex: 3, id: 'ad-300-2' },
-      { afterIndex: 5, id: 'ad-300-3' },
-      { afterIndex: 7, id: 'ad-300-4' },
-      { afterIndex: 9, id: 'ad-300-5' }
-    ];
-
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
-    }
+    // Ad slots configuration for grid
+    // Mobile: fewer ads (positions 2, 6)
+    // Desktop: more ads (positions 2, 4, 6, 8)
+    const isMobile = window.innerWidth < 768;
+    const adSlots = isMobile 
+      ? [{ afterIndex: 1, id: 'ad-grid-1' }, { afterIndex: 5, id: 'ad-grid-2' }]
+      : [
+          { afterIndex: 1, id: 'ad-grid-1' },
+          { afterIndex: 3, id: 'ad-grid-2' },
+          { afterIndex: 5, id: 'ad-grid-3' },
+          { afterIndex: 7, id: 'ad-grid-4' }
+        ];
 
     function renderPosts(posts) {
       postsGrid.innerHTML = '';
@@ -1754,220 +1808,270 @@ img {
         const card = document.createElement('article');
         card.className = 'post-card';
         card.style.animationDelay = (0.1 + index * 0.1) + 's';
+        card.setAttribute('role', 'article');
         card.innerHTML = `
-          <div class="post-thumbnail">
-            <img
-              src="${escapeHtml(post.thumbnail)}"
-              alt="${escapeHtml(post.title)}"
-              loading="lazy"
-              width="480"
-              height="270"
-              onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 480 270%22><rect fill=%22%23F5EDE8%22 width=%22480%22 height=%22270%22/><text x=%22240%22 y=%22135%22 text-anchor=%22middle%22 fill=%22%239A94A8%22 font-size=%2216%22>Image not found</text></svg>'"
-            >
-            <span class="post-rating">${escapeHtml(post.rating)}</span>
-          </div>
-          <div class="post-content">
-            <h3 class="post-title">${escapeHtml(post.title)}</h3>
-            <div class="post-actions">
-              <a href="${escapeHtml(post.watchLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">▶ Watch</a>
+          <a href="${escapeHtml(post.watchLink)}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
+            <div class="post-thumbnail">
+              <img
+                src="${escapeHtml(post.thumbnail)}"
+                alt="${escapeHtml(post.title)} poster"
+                loading="lazy"
+                width="480"
+                height="270"
+                decoding="async"
+                onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 480 270%22><rect fill=%22%23F5EDE8%22 width=%22480%22 height=%22270%22/><text x=%22240%22 y=%22135%22 text-anchor=%22middle%22 fill=%22%239A94A8%22 font-size=%2216%22>Image not found</text></svg>'"
+              >
+              <span class="post-rating">${escapeHtml(post.rating)}</span>
             </div>
-          </div>
+            <div class="post-content">
+              <h3 class="post-title">${escapeHtml(post.title)}</h3>
+              <div class="post-actions">
+                <span class="btn btn-primary">▶ Watch Now</span>
+              </div>
+            </div>
+          </a>
         `;
         postsGrid.appendChild(card);
 
+        // Insert ad slot after certain posts
         if (adSlots[adIndex] && adSlots[adIndex].afterIndex === index) {
           const adSlot = document.createElement('div');
           adSlot.className = 'ad-slot-grid' + (adIndex >= 2 ? ' ad-hide-mobile' : '');
-          adSlot.innerHTML = `<div id="${adSlots[adIndex].id}" class="ad-container ad-square" aria-label="Advertisement">Ad 300×250</div>`;
+          adSlot.innerHTML = `
+            <div id="${adSlots[adIndex].id}" 
+                 class="ad-container ad-square" 
+                 aria-hidden="true" 
+                 data-ad-slot="grid-${adIndex + 1}"
+                 data-ad-lazy="true">
+              <!-- TODO: Inject 300x250 ad script here -->
+            </div>
+          `;
           postsGrid.appendChild(adSlot);
           adIndex++;
         }
       });
+
+      // Observe new lazy ads
+      if (AdManager.observer) {
+        document.querySelectorAll('[data-ad-lazy="true"]:not(.ad-loaded)').forEach(ad => {
+          if (!AdManager.loadedAds.has(ad.id)) {
+            AdManager.observer.observe(ad);
+          }
+        });
+      }
     }
 
-    renderPosts(postsData);
-
-    // ═══════════════════════════════════════════════════════════════════════
-    // SEARCH
-    // ═══════════════════════════════════════════════════════════════════════
+    /* ═══════════════════════════════════════════════════════════════════════
+       SEARCH FUNCTIONALITY
+       ═══════════════════════════════════════════════════════════════════════ */
     const searchInput = document.getElementById('search-input');
-    let searchTimeout;
+    
+    const handleSearch = debounce((e) => {
+      const query = e.target.value.toLowerCase().trim();
+      if (query === '') {
+        renderPosts(postsData);
+      } else {
+        renderPosts(postsData.filter(post => post.title.toLowerCase().includes(query)));
+      }
+    }, 200);
 
-    searchInput.addEventListener('input', (e) => {
-      clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(() => {
-        const query = e.target.value.toLowerCase().trim();
-        if (query === '') {
-          renderPosts(postsData);
-        } else {
-          renderPosts(postsData.filter(post => post.title.toLowerCase().includes(query)));
-        }
-      }, 200);
-    });
+    searchInput.addEventListener('input', handleSearch);
 
     document.getElementById('fab-search').addEventListener('click', () => {
       searchInput.focus();
       searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    // ═══════════════════════════════════════════════════════════════════════
-    // HEADER SCROLL EFFECT
-    // ═══════════════════════════════════════════════════════════════════════
+    /* ═══════════════════════════════════════════════════════════════════════
+       HEADER SCROLL EFFECT
+       ═══════════════════════════════════════════════════════════════════════ */
     const header = document.querySelector('.header');
-    window.addEventListener('scroll', () => {
+    const handleScroll = throttle(() => {
       header.classList.toggle('scrolled', window.scrollY > 50);
-    }, { passive: true });
+    }, 100);
 
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
+    /* ═══════════════════════════════════════════════════════════════════════
+       POLICY ROUTING
+       ═══════════════════════════════════════════════════════════════════════ */
+    const policyMetadata = {
+      privacy: { title: 'Privacy Policy | Dramiqo', description: 'Learn how Dramiqo protects your personal information.' },
+      terms: { title: 'Terms of Service | Dramiqo', description: 'Read Dramiqo\'s Terms of Service.' },
+      disclaimer: { title: 'Disclaimer | Dramiqo', description: 'Important disclaimer regarding Dramiqo\'s content.' }
+    };
 
+    function getUrlParam(param) {
+      return new URLSearchParams(window.location.search).get(param);
+    }
+
+    function updatePageMetadata(policyType) {
+      const metadata = policyMetadata[policyType];
+      if (metadata) {
+        document.title = metadata.title;
+        document.querySelector('meta[name="description"]').content = metadata.description;
+      } else {
+        document.title = 'Dramiqo | Your Gateway to Korean Drama';
+        document.querySelector('meta[name="description"]').content = 'Discover the best Korean dramas with ratings, reviews, and streaming links.';
+      }
+    }
+
+    function showPolicy(policyType) {
+      const body = document.body;
+      document.querySelectorAll('.policy-page').forEach(page => page.classList.remove('active'));
+      body.classList.remove('policy-active');
+
+      if (policyType && policyMetadata[policyType]) {
+        const policyPage = document.getElementById('policy-' + policyType);
+        if (policyPage) {
+          policyPage.classList.add('active');
+          body.classList.add('policy-active');
+          updatePageMetadata(policyType);
+          window.scrollTo(0, 0);
+        }
+      } else {
+        updatePageMetadata(null);
+      }
+    }
+
+    function handleUrlChange() {
+      showPolicy(getUrlParam('policy'));
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       INITIALIZATION
+       ═══════════════════════════════════════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPosts(postsData);
+      handleUrlChange();
+      AdManager.init();
+    });
+
+    window.addEventListener('popstate', handleUrlChange);
   </script>
 
-  <!-- Instagram Floating Button -->
-<a href="https://www.instagram.com/dramiqo?igsh=MW9qaWpnNTU3OTB2dg=="
-   class="fab-insta"
-   target="_blank"
-   aria-label="Instagram">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">
-    <path d="M12 2.2c3.2 0 3.6.01 4.8.07 3.2.15 4.8 1.7 4.9 4.9.06 1.26.07 1.64.07 4.83s-.01 3.57-.07 4.83c-.15 3.2-1.7 4.8-4.9 4.9-1.25.06-1.64.07-4.8.07s-3.55-.01-4.8-.07c-3.2-.15-4.8-1.7-4.9-4.9-.06-1.26-.07-1.64-.07-4.83s.01-3.57.07-4.83c.15-3.2 1.7-4.8 4.9-4.9 1.26-.06 1.64-.07 4.8-.07zm0 3.6a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.2a4 4 0 110-8 4 4 0 010 8zm6.4-11.9a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/>
-  </svg>
-</a>
-<script type="module">
-/* ======================================================
-   FIREBASE GLOBAL COMMENT SYSTEM (Blogger Safe)
-   Single-module | No global pollution
-   ====================================================== */
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FIREBASE COMMENTS (Deferred module)
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      query,
+      orderBy,
+      limit
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  query,
-  orderBy,
-  limit
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+    const firebaseConfig = {
+      apiKey: "AIzaSyBUJLKrhR7gn4j8ET66QeGY3iaHBnvrOOs",
+      authDomain: "mblog-comments.firebaseapp.com",
+      projectId: "mblog-comments",
+      storageBucket: "mblog-comments.firebasestorage.app",
+      messagingSenderId: "252839486588",
+      appId: "1:252839486588:web:926991d46b9629b4c2d5f9"
+    };
 
-/* ================= FIREBASE INIT ================= */
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBUJLKrhR7gn4j8ET66QeGY3iaHBnvrOOs",
-  authDomain: "mblog-comments.firebaseapp.com",
-  projectId: "mblog-comments",
-  storageBucket: "mblog-comments.firebasestorage.app",
-  messagingSenderId: "252839486588",
-  appId: "1:252839486588:web:926991d46b9629b4c2d5f9"
-};
+    const COMMENTS_VISIBLE = 5;
+    let showAllComments = false;
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+    const escapeHtml = text =>
+      text.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-/* ================= CONFIG ================= */
+    function formatTime(iso) {
+      const diff = Math.floor((Date.now() - new Date(iso)) / 1000);
+      if (diff < 60) return "Just now";
+      if (diff < 3600) return Math.floor(diff/60) + "m ago";
+      if (diff < 86400) return Math.floor(diff/3600) + "h ago";
+      if (diff < 604800) return Math.floor(diff/86400) + "d ago";
+      return new Date(iso).toLocaleDateString();
+    }
 
-const COMMENTS_VISIBLE = 5;
-let showAllComments = false;
+    async function fetchComments() {
+      const q = query(collection(db, "comments"), orderBy("createdAt", "desc"), limit(50));
+      const snap = await getDocs(q);
+      return snap.docs.map(d => d.data());
+    }
 
-/* ================= UTILS ================= */
+    async function postComment(name, text) {
+      await addDoc(collection(db, "comments"), {
+        name,
+        text,
+        createdAt: Date.now(),
+        timestamp: new Date().toISOString()
+      });
+    }
 
-const escapeHtml = text =>
-  text.replace(/[&<>"']/g, m => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[m]));
+    async function renderComments() {
+      const list = document.getElementById("comment-list");
+      const btn = document.getElementById("view-more-btn");
+      if (!list) return;
 
-function formatTime(iso) {
-  const diff = Math.floor((Date.now() - new Date(iso)) / 1000);
-  if (diff < 60) return "Just now";
-  if (diff < 3600) return Math.floor(diff/60) + "m ago";
-  if (diff < 86400) return Math.floor(diff/3600) + "h ago";
-  if (diff < 604800) return Math.floor(diff/86400) + "d ago";
-  return new Date(iso).toLocaleDateString();
-}
+      try {
+        const comments = await fetchComments();
 
-/* ================= FIRESTORE OPS ================= */
+        if (!comments.length) {
+          list.innerHTML = `<p class="no-comments">No comments yet. Be the first! 💬</p>`;
+          btn?.classList.add("hidden");
+          return;
+        }
 
-async function fetchComments() {
-  const q = query(
-    collection(db, "comments"),
-    orderBy("createdAt", "desc"),
-    limit(50)
-  );
+        const visible = showAllComments ? comments : comments.slice(0, COMMENTS_VISIBLE);
 
-  const snap = await getDocs(q);
-  return snap.docs.map(d => d.data());
-}
+        list.innerHTML = visible.map((c, i) => `
+          <div class="comment-item" style="animation-delay:${i*0.08}s">
+            <div class="comment-avatar">${escapeHtml(c.name[0].toUpperCase())}</div>
+            <div class="comment-body">
+              <div class="comment-header">
+                <span class="comment-name">${escapeHtml(c.name)}</span>
+                <span class="comment-time">${formatTime(c.timestamp)}</span>
+              </div>
+              <p class="comment-text">${escapeHtml(c.text)}</p>
+            </div>
+          </div>
+        `).join("");
 
-async function postComment(name, text) {
-  await addDoc(collection(db, "comments"), {
-    name,
-    text,
-    createdAt: Date.now(),
-    timestamp: new Date().toISOString()
-  });
-}
+        if (comments.length > COMMENTS_VISIBLE && !showAllComments) {
+          btn.textContent = `View ${comments.length - COMMENTS_VISIBLE} more comments`;
+          btn.classList.remove("hidden");
+        } else {
+          btn?.classList.add("hidden");
+        }
+      } catch (err) {
+        console.error('Failed to load comments:', err);
+        list.innerHTML = `<p class="no-comments">Unable to load comments. Please try again later.</p>`;
+      }
+    }
 
-/* ================= RENDER ================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("comment-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = document.getElementById("comment-name").value.trim();
+        const text = document.getElementById("comment-text").value.trim();
+        if (!name || !text) return;
 
-async function renderComments() {
-  const list = document.getElementById("comment-list");
-  const btn = document.getElementById("view-more-btn");
-  if (!list) return;
+        try {
+          await postComment(name, text);
+          e.target.reset();
+          renderComments();
+        } catch (err) {
+          console.error('Failed to post comment:', err);
+          alert('Failed to post comment. Please try again.');
+        }
+      });
 
-  const comments = await fetchComments();
+      document.getElementById("view-more-btn")?.addEventListener("click", () => {
+        showAllComments = true;
+        renderComments();
+      });
 
-  if (!comments.length) {
-    list.innerHTML = `<p class="no-comments">No comments yet. Be the first! 💬</p>`;
-    btn?.classList.add("hidden");
-    return;
-  }
-
-  const visible = showAllComments
-    ? comments
-    : comments.slice(0, COMMENTS_VISIBLE);
-
-  list.innerHTML = visible.map((c,i) => `
-    <div class="comment-item" style="animation-delay:${i*0.08}s">
-      <div class="comment-avatar">${escapeHtml(c.name[0].toUpperCase())}</div>
-      <div class="comment-body">
-        <div class="comment-header">
-          <span class="comment-name">${escapeHtml(c.name)}</span>
-          <span class="comment-time">${formatTime(c.timestamp)}</span>
-        </div>
-        <p class="comment-text">${escapeHtml(c.text)}</p>
-      </div>
-    </div>
-  `).join("");
-
-  if (comments.length > COMMENTS_VISIBLE && !showAllComments) {
-    btn.textContent = `View ${comments.length - COMMENTS_VISIBLE} more comments`;
-    btn.classList.remove("hidden");
-  } else {
-    btn.classList.add("hidden");
-  }
-}
-
-/* ================= EVENTS ================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  document.getElementById("comment-form")?.addEventListener("submit", async e => {
-    e.preventDefault();
-
-    const name = document.getElementById("comment-name").value.trim();
-    const text = document.getElementById("comment-text").value.trim();
-    if (!name || !text) return;
-
-    await postComment(name, text);
-    e.target.reset();
-    renderComments();
-  });
-
-  document.getElementById("view-more-btn")?.addEventListener("click", () => {
-    showAllComments = true;
-    renderComments();
-  });
-
-  renderComments();
-});
-</script>
+      renderComments();
+    });
+  </script>
 </body>
 </html>
